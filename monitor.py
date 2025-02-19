@@ -15,10 +15,12 @@ class PrinterStatus:
 
 
 class Monitor:
+ """Читает CSV со статусом принтера и возвращает PrinterStatus."""
     def __init__(self, source: str):
         self.source = source
 
     def poll(self) -> PrinterStatus:
+"""Вернуть последнюю запись из CSV."""
         with open(self.source, newline='', encoding='utf-8') as f:
             rows = list(csv.DictReader(f))
         if not rows:
