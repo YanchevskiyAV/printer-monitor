@@ -2,6 +2,7 @@ from monitor import PrinterStatus
 
 
 class Notifier:
+"""Проверяет уровень тонера и формирует сообщение."""
     def __init__(self, threshold: int = 20):
         self.threshold = threshold
 
