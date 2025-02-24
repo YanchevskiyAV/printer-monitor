@@ -4,6 +4,7 @@ from monitor import PrinterStatus
 
 
 class Storage:
+"""Сохраняет историю опросов в JSON-файл."""
     def __init__(self, path: str = "data/history.json"):
         self.path = path
         os.makedirs(os.path.dirname(path), exist_ok=True)
