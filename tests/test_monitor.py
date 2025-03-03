@@ -18,3 +18,7 @@ def test_notifier_message():
     n = Notifier(20)
     status = PrinterStatus(timestamp=None, toner_level=10, paper_level=100, status="LOW")
     assert "Низкий" in n.message(status)
+
+def test_zero_threshold():
+    s = PrinterStatus(timestamp=None, toner_level=0, paper_level=100, status="LOW")
+    assert s.is_low_toner(0) is False
