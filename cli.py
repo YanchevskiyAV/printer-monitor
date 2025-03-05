@@ -6,6 +6,7 @@ from storage import Storage
 
 def main():
     parser = argparse.ArgumentParser(description="Printer-monitor")
+description="Printer-monitor: мониторинг расходников принтера"
     parser.add_argument("--source", default="data/sample_printer.csv")
     parser.add_argument("--threshold", type=int, default=20)
     args = parser.parse_args()
