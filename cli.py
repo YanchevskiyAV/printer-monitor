@@ -1,3 +1,5 @@
+import logging
+logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
 import argparse
 from monitor import Monitor
 from notify import Notifier
