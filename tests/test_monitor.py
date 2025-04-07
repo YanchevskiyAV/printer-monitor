@@ -21,3 +21,7 @@ def test_message():
     from monitor import Monitor
     with pytest.raises(ValueError):
         Monitor("data/empty.csv").poll()
+
+def test_max_threshold():
+    s = PrinterStatus(timestamp=None, toner_level=99, paper_level=100, status="OK")
+    assert s.is_low_toner(100) is True
