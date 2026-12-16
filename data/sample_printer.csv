@@ -1,0 +1,4 @@
+timestamp,toner_level,paper_level,status
+2025-01-01T10:00:00,85,100,OK
+2025-01-01T11:00:00,15,80,LOW_TONER
+2025-01-01T12:00:00,12,60,LOW_TONER
