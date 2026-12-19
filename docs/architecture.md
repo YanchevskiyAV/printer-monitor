@@ -1,12 +1,29 @@
 # Архитектура Printer-monitor
 
 ## Компоненты
-- **Monitor** — получает данные из CSV (имитация SNMP) или через SNMP-библиотеку.
-- **Notifier** — сравнивает уровень тонера с порогом (по умолчанию 20%).
-- **Storage** — добавляет запись в `data/history.json`.
 
-## Потоки данных (DFD)
-См. `dfd_level0.puml` и `dfd_level1.puml`.
+| Компонент | Файл | Назначение |
+|-----------|------|------------|
+| Monitor | `monitor.py` | Читает CSV, возвращает `PrinterStatus` |
+| Notifier | `notify.py` | Проверяет порог тонера, формирует сообщение |
+| Storage | `storage.py` | Сохраняет историю в `data/history.json` |
+| CLI | `cli.py` | Командная строка: `--source`, `--threshold` |
+| Web | `app.py`, `templates/index.html` | Веб-интерфейс на Flask |
 
-## UML-классы
-См. `uml_classes.puml`.
+## Потоки данных
+
+1. Оператор запускает `cli.py` или открывает веб-страницу.
+2. `Monitor` читает CSV и возвращает `PrinterStatus`.
+3. `Notifier` сравнивает `toner_level` с порогом.
+4. `Storage` дописывает запись в `data/history.json`.
+5. Оператор видит статус и предупреждение.
+
+## Диаграммы
+
+- `dfd_level0.puml` — контекстная DFD.
+- `dfd_level1.puml` — декомпозиция DFD.
+- `uml_classes.puml` — UML-диаграмма классов.
+
+## Открыть диаграммы
+
+Скопируй содержимое `.puml`-файла и вставь на <https://www.plantuml.com/plantuml/>.
