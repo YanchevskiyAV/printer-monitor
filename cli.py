@@ -1,4 +1,5 @@
 import argparse
+import sys
 from monitor import Monitor
 from notify import Notifier
 from storage import Storage
@@ -10,7 +11,15 @@ def main():
     parser.add_argument("--threshold", type=int, default=20)
     args = parser.parse_args()
 
-    status = Monitor(args.source).poll()
+    try:
+        status = Monitor(args.source).poll()
+    except FileNotFoundError:
+        print(f"Ошибка: файл не найден — {args.source}", file=sys.stderr)
+        sys.exit(1)
+    except ValueError as e:
+        print(f"Ошибка данных: {e}", file=sys.stderr)
+        sys.exit(1)
+
     Storage().save(status)
     print(f"Тонер: {status.toner_level}% | Бумага: {status.paper_level}%")
     print(Notifier(args.threshold).message(status))

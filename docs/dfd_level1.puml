@@ -1,0 +1,18 @@
+@startuml
+rectangle "Оператор" as User
+rectangle "Printer-monitor" as Sys {
+  rectangle "Сбор данных" as Collect
+  rectangle "Анализ порогов" as Analyze
+  rectangle "Сохранение" as Save
+}
+rectangle "Принтер" as Printer
+database "history.json" as DB
+
+User --> Collect : запрос
+Collect --> Printer : SNMP/CSV
+Printer --> Collect : сырые данные
+Collect --> Analyze : нормализованные данные
+Analyze --> Save : запись + флаг тревоги
+Save --> DB : JSON
+Analyze --> User : предупреждение (если порог)
+@enduml

@@ -1,7 +1,7 @@
 import json
 import os
+from datetime import datetime
 from monitor import PrinterStatus
-
 
 class Storage:
     def __init__(self, path: str = "data/history.json"):

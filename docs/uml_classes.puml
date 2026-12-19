@@ -1,0 +1,28 @@
+@startuml
+class PrinterStatus {
+  +toner_level: int
+  +paper_level: int
+  +status: str
+  +timestamp: datetime
+  +is_low_toner(): bool
+}
+
+class Monitor {
+  +source: str
+  +poll(): PrinterStatus
+}
+
+class Notifier {
+  +threshold: int
+  +check(status: PrinterStatus): bool
+}
+
+class Storage {
+  +path: str
+  +save(status: PrinterStatus): void
+}
+
+Monitor --> PrinterStatus : создаёт
+Notifier --> PrinterStatus : проверяет
+Storage --> PrinterStatus : сохраняет
+@enduml
