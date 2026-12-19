@@ -14,6 +14,7 @@ class PrinterStatus:
         return self.toner_level < threshold
 
 class Monitor:
+    """Читает CSV со статусом принтера и возвращает PrinterStatus."""
     def __init__(self, source: str):
         self.source = source
 
