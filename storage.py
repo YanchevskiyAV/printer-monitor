@@ -9,14 +9,13 @@ class Storage:
         self.path = path
         os.makedirs(os.path.dirname(path), exist_ok=True)
 
-    def save(self, status: PrinterStatus) -> None:
-        record = {
-            "timestamp": status.timestamp.isoformat(),
-            "toner_level": status.toner_level,
-            "paper_level": status.paper_level,
-            "status": status.status
-        }
-        history = []
+        def save(self, history):
+            try:
+                with open(self.path, 'w', encoding='utf-8') as f:
+                    json.dump(history, f, ensure_ascii=False, indent=2)
+            except PermissionError:
+                raise RuntimeError(f"Нет доступа к файлу: {self.path}")
+                history = []
         if os.path.exists(self.path):
             with open(self.path, encoding='utf-8') as f:
                 history = json.load(f)
