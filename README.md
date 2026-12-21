@@ -1,8 +1,8 @@
 # Printer-monitor
-![Python](https://img.shields.io/badge/Python-3.10%2B-blue)
-![Flask](https://img.shields.io/badge/Flask-3.x-green)
-![pytest](https://img.shields.io/badge/tests-pytest-orange)
-![License](https://img.shields.io/badge/license-MIT-lightgrey)
+[![Python](https://img.shields.io/badge/Python-3.10%2B-blue?logo=python&logoColor=white)](https://www.python.org/)
+[![Flask](https://img.shields.io/badge/Flask-3.x-black?logo=flask&logoColor=white)](https://flask.palletsprojects.com/)
+[![pytest](https://img.shields.io/badge/tests-pytest-orange?logo=pytest&logoColor=white)](https://docs.pytest.org/)
+[![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 Консольная и веб-программа на Python для мониторинга расходных материалов принтера:
 читает CSV со статусом, предупреждает о низком тонере, ведёт историю в JSON.
