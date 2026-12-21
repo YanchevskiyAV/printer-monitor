@@ -73,7 +73,7 @@ printer-monitor/
 ## Запуск
 
 ```bash
-git clone https://github.com/ТВОЙ_ЛОГИН/printer-monitor.git
+git clone https://github.com/YanchevskiyAV/printer-monitor.git
 cd printer-monitor
 python -m venv .venv
 source .venv/bin/activate  # Windows: .venv\Scripts\activate
