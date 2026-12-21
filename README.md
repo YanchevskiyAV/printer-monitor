@@ -98,7 +98,7 @@ python cli.py --source data/sample_printer.csv --threshold 20
 python app.py
 ```
 
-[![Веб-интерфейс](docs/img/web-ui.png)](docs/img/web-ui.png)
+[![Веб-интерфейс](docs/img/web-ui.jpg)](docs/img/web-ui.jpg)
 
 Открыть в браузере: <http://127.0.0.1:5000>
 
