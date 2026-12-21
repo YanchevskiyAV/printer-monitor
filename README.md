@@ -1,4 +1,8 @@
 # Printer-monitor
+![Python](https://img.shields.io/badge/Python-3.10%2B-blue)
+![Flask](https://img.shields.io/badge/Flask-3.x-green)
+![pytest](https://img.shields.io/badge/tests-pytest-orange)
+![License](https://img.shields.io/badge/license-MIT-lightgrey)
 
 Консольная и веб-программа на Python для мониторинга расходных материалов принтера:
 читает CSV со статусом, предупреждает о низком тонере, ведёт историю в JSON.
@@ -92,6 +96,7 @@ python cli.py --source data/sample_printer.csv --threshold 20
 
 ```bash
 python app.py
+![Веб-интерфейс](docs/img/web-ui.png)
 ```
 
 Открыть в браузере: <http://127.0.0.1:5000>
