@@ -37,7 +37,7 @@ class Monitor:
             reader = csv.DictReader(f)
             return [
                 PrinterStatus(
-                    timestamp=datetime.fromisoformat(r['timestamp']),
+                    timestamp=datetime.now(),
                     toner_level=int(r['toner_level']),
                     paper_level=int(r['paper_level']),
                     status=r['status']
