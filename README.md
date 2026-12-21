@@ -45,28 +45,27 @@
 
 ## Структура проекта
 
-```
-printer-monitor/
-├── app.py
-├── cli.py
-├── monitor.py
-├── notify.py
-├── storage.py
-├── requirements.txt
-├── README.md
-├── .gitignore
-├── data/
-│   └── sample_printer.csv
-├── docs/
-│   ├── architecture.md
-│   ├── dfd_level0.puml
-│   ├── dfd_level1.puml
-│   └── uml_classes.puml
-├── templates/
-│   └── index.html
-└── tests/
-    ├── test_monitor.py
-    └── test_app.py
+```mermaid
+flowchart TD
+    Root[printer-monitor]
+    Root --> App[app.py]
+    Root --> CLI[cli.py]
+    Root --> Core[monitor.py / notify.py / storage.py]
+    Root --> Req[requirements.txt]
+    Root --> Readme[README.md]
+    Root --> Data[data/]
+    Root --> Docs[docs/]
+    Root --> Templates[templates/]
+    Root --> Tests[tests/]
+
+    Data --> CSV[sample_printer.csv]
+    Docs --> Arch[architecture.md]
+    Docs --> DFD0[dfd_level0.puml]
+    Docs --> DFD1[dfd_level1.puml]
+    Docs --> UML[uml_classes.puml]
+    Templates --> Index[index.html]
+    Tests --> TMon[test_monitor.py]
+    Tests --> TApp[test_app.py]
 ```
 
 ## Запуск
