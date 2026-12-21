@@ -1,18 +1,63 @@
 @startuml
-rectangle "Оператор" as User
+title DFD Level 1 — Декомпозиция Printer-monitor
+
+actor "Оператор" as User
 rectangle "Printer-monitor" as Sys {
-  rectangle "Сбор данных" as Collect
-  rectangle "Анализ порогов" as Analyze
-  rectangle "Сохранение" as Save
+  rectangle "1. Сбор данных" as Collect
+  rectangle "2. Анализ порогов" as Analyze
+  rectangle "3. Сохранение" as Save
 }
-rectangle "Принтер" as Printer
+rectangle "Принтер (CSV)" as Printer
 database "history.json" as DB
 
 User --> Collect : запрос
-Collect --> Printer : SNMP/CSV
+Collect --> Printer : чтение CSV
 Printer --> Collect : сырые данные
-Collect --> Analyze : нормализованные данные
-Analyze --> Save : запись + флаг тревоги
-Save --> DB : JSON
-Analyze --> User : предупреждение (если порог)
+
+cat > docs/uml_classes.puml << 'EOF'
+@startuml
+title UML — Классы Printer-monitor
+
+class PrinterStatus {
+  +timestamp: datetime
+  +toner_level: int
+  +paper_level: int
+  +status: str
+  +is_low_toner(threshold: int): bool
+}
+
+class Monitor {
+  -source: str
+  +poll(): PrinterStatus
+  +poll_all(): list[PrinterStatus]
+}
+
+class Notifier {
+  -threshold: int
+  +check(status: PrinterStatus): bool
+  +message(status: PrinterStatus): str
+}
+
+class Storage {
+  -path: str
+  +save(status: PrinterStatus): None
+}
+
+class CLI {
+  +main(): None
+}
+
+class WebApp {
+  +index(): Response
+}
+
+Monitor --> PrinterStatus : создаёт
+Notifier --> PrinterStatus : проверяет
+Storage --> PrinterStatus : сохраняет
+CLI --> Monitor
+CLI --> Notifier
+CLI --> Storage
+WebApp --> Monitor
+WebApp --> Notifier
+WebApp --> Storage
 @enduml
