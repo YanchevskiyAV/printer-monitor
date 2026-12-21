@@ -1,0 +1,14 @@
+@startuml
+title DFD Level 0 — Printer-monitor
+
+actor "Оператор" as User
+rectangle "Printer-monitor" as Sys
+rectangle "Принтер (источник CSV)" as Printer
+database "history.json" as DB
+
+User --> Sys : команда опроса
+Sys --> Printer : запрос статуса
+Printer --> Sys : данные (тонер, бумага, статус)
+Sys --> DB : сохранить запись
+Sys --> User : отчёт / предупреждение
+@enduml
