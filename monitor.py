@@ -26,7 +26,7 @@ class Monitor:
             raise ValueError("CSV пуст")
         last = rows[-1]
         return PrinterStatus(
-            timestamp=datetime.fromisoformat(last['timestamp']),
+            timestamp=datetime.now(),
             toner_level=int(last['toner_level']),
             paper_level=int(last['paper_level']),
             status=last['status']
